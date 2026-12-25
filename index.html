@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080809">
+  <title>JINGGUO — 影像作品集</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="covers/09f84ca6-1045-4cc1-8c39-efbe5481bca2.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="films.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="panorama"><path d="M2 4.7c5.5 1.9 14.5 1.9 20 0v14.6c-5.5-1.9-14.5-1.9-20 0zM8.2 6.1v11.8m7.6-11.8v11.8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="tiles"><rect x="3.2" y="3.2" width="6.8" height="6.8" rx="1"/><rect x="14" y="3.2" width="6.8" height="6.8" rx="1"/><rect x="3.2" y="14" width="6.8" height="6.8" rx="1"/><rect x="14" y="14" width="6.8" height="6.8" rx="1"/></symbol>
+    <symbol viewBox="0 0 24 24" id="diagonal"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="expand"><path d="M8.5 3.5h-5v5m12-5h5v5m0 7v5h-5m-12-5v5h5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="shrink"><path d="M3.5 8.5h5v-5m12 5h-5v-5m0 17v-5h5m-12 5v-5h-5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="minus"><path d="M5.5 12h13"/></symbol>
+    <symbol viewBox="0 0 24 24" id="plus"><path d="M5.5 12h13M12 5.5v13"/></symbol>
+    <symbol viewBox="0 0 24 24" id="left"><path d="M20.5 12h-17M11 4.5 3.5 12l7.5 7.5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="right"><path d="M3.5 12h17M13 4.5l7.5 7.5-7.5 7.5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="none" d="M6 4.4c0-1.25 1.1-1.85 2.2-1.25l12.1 7.6c1.05.67 1.05 1.83 0 2.5l-12.1 7.6C7.1 21.5 6 20.86 6 19.6z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="pause"><path d="M8.5 5v14m7-14v14" stroke-width="3.4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol viewBox="0 0 24 24" id="orbit"><ellipse cx="12" cy="12" rx="10" ry="5.3" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.8" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="site-head bar">
+    <button class="brand" aria-label="JINGGUO · 返回起始画面" title="回到起始画面"><img src="mark.svg" alt="" width="40" height="32"><span>JINGGUO</span></button>
+    <nav class="modes" aria-label="浏览方式">
+      <button id="ringMode" aria-pressed="true"><svg><use href="#panorama"/></svg>环幕</button>
+      <button id="gridMode" aria-pressed="false"><svg><use href="#tiles"/></svg>网格</button>
+    </nav>
+    <button id="aboutBtn">关于我<svg><use href="#diagonal"/></svg></button>
+  </header>
+  <main id="gallery" aria-label="环幕作品集">
+    <div id="stage">
+      <div class="surround" aria-hidden="true">
+        <div class="arc"><i></i></div><div class="arc"><i></i></div>
+      </div>
+      <canvas id="wall" aria-label="环绕作品墙。拖动旋转，滚轮或双指缩放，方向键切换，回车键播放。也可以切换到网格查看全部作品。"></canvas>
+      <button id="feature" aria-label="播放当前作品">
+        <span class="playCircle"><svg><use href="#play"/></svg></span>
+        <span id="featName"></span><span id="featTime" class="mono"></span>
+      </button>
+    </div>
+    <footer id="deck" class="bar">
+      <button id="drift" aria-pressed="true" aria-label="自动旋转" title="暂停自动旋转">
+        <span class="driftIcon"><svg><use href="#pause"/></svg></span><span>自动旋转</span>
+      </button>
+      <div id="navigator">
+        <button class="round prev" title="上一部（←）" aria-label="上一部"><svg><use href="#left"/></svg></button>
+        <div class="meter mono"><span id="count">01</span><div id="ruler" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="30" aria-valuenow="1" aria-label="选择作品"></div><span class="slash">/</span><span class="endCount">30</span></div>
+        <button class="round next" title="下一部（→）" aria-label="下一部"><svg><use href="#right"/></svg></button>
+      </div>
+      <div class="optics">
+        <div class="zoom">
+          <button id="smaller" title="缩小" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+          <button id="scale" title="重置缩放" aria-label="重置缩放" class="mono">100%</button>
+          <button id="bigger" title="放大" aria-label="放大"><svg><use href="#plus"/></svg></button>
+        </div>
+        <button id="fullscreen" title="全屏浏览" aria-label="全屏浏览"><svg><use href="#expand"/></svg></button>
+      </div>
+    </footer>
+    <button id="gridHint" type="button">点击网格更直观查看</button>
+    <div id="ringCredit">作品集使用ChatGPT 6.3Astra制作</div>
+  </main>
+  <main id="index" aria-label="网格作品集" hidden>
+    <div class="grid-head"><h1>作品索引<sup class="mono">30</sup></h1><div id="filters" role="group" aria-label="作品分类"></div></div>
+    <div id="cards"></div>
+  </main>
+  <dialog id="screening" aria-label="播放作品">
+    <div class="player-box">
+      <div class="player-header"><span class="mono" id="filmNo"></span><button class="round dismiss" title="关闭（Esc）" aria-label="关闭播放器"><svg><use href="#close"/></svg></button></div>
+      <div class="player-frame"><video id="player" playsinline webkit-playsinline controls preload="none" controlslist="nodownload" disablepictureinpicture></video><span id="error" hidden>暂时无法播放，请检查视频文件或换用其他浏览器。</span></div>
+      <div class="filmbar"><div><h2 id="filmTitle"></h2><p id="filmInfo"></p></div><div class="film-nav"><button class="round prev" title="上一部" aria-label="上一部"><svg><use href="#left"/></svg></button><button class="round next" title="下一部" aria-label="下一部"><svg><use href="#right"/></svg></button></div></div>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="about-card">
+      <div class="about-top"><img src="mark.svg" width="48" alt=""><button class="round dismiss" aria-label="关闭介绍"><svg><use href="#close"/></svg></button></div>
+      <h2 id="about-title">JINGGUO</h2><p class="occupation">视频制作 <b>/</b> 剪辑 <b>/</b> 视觉叙事</p>
+      <p class="intro">这是我的环幕放映厅。拖动幕墙，挑一部短片观看；也可以切换到网格，按主题浏览。</p>
+      <div class="tips"><p><span>旋转幕墙</span>拖动或使用方向键</p><p><span>调整远近</span>双指缩放或使用滚轮</p><p><span>观看短片</span>点按画面，关闭后返回原位</p></div>
+      <p class="notice"><i></i>原型预览 · 30 部短片为 Mixkit 演示素材，非本人作品。</p>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 以浏览互动影像作品集。</noscript>
+</body>
+</html>

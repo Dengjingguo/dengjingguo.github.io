@@ -1,0 +1,8 @@
+/covers/*
+  Cache-Control: public, max-age=604800
+/loops/*
+  Cache-Control: public, max-age=604800
+/films/*
+  Cache-Control: public, max-age=604800
+/films.js
+  Cache-Control: no-cache
